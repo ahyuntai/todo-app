@@ -8,6 +8,8 @@
 ## 문서
 
 - 요구사항: @docs/PRD.md
+- 설계: @docs/ARCHITECTURE.md
+- 진행 상황: docs/TODO.md (항목을 끝낼 때마다 체크)
 
 ## 기술 스택 (바꾸지 않는다)
 

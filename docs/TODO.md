@@ -2,11 +2,13 @@
 
 - 기준: docs/PRD.md, docs/ARCHITECTURE.md
 - 한 항목 = 한 번의 대화 = 한 번의 커밋. 끝나면 `[x]`로 체크한다.
+- **커밋 번호 표시:** 커밋한 항목은 제목 줄 끝에 `— 커밋 abc1234`를 붙인다. 커밋 번호는 커밋한 뒤에야 정해지므로, 다음 커밋 때 함께 적는다.
+  - `[x]`만 있고 커밋 번호가 없으면 → 검증은 끝났지만 아직 커밋 번호를 적지 않은 상태 (`git log`로 확인)
 - **모든 항목 공통 확인:** `npm test`, `npm run build`, `npm run lint`가 통과하고 브라우저 콘솔에 빨간 에러가 없다.
 
 ## F1. 할 일 추가
 
-- [x] **F1-1. Todo 타입과 addTodo 함수** (`src/lib/todos.ts`, `todos.test.ts`)
+- [x] **F1-1. Todo 타입과 addTodo 함수** (`src/lib/todos.ts`, `todos.test.ts`) — 커밋 eacbb02
   - 완료 기준: 새 할 일이 맨 앞에 `done: false`로 추가된다 / 앞뒤 공백이 지워진다 / 빈 문자열·공백만 있으면 목록이 그대로다
   - 확인: `npm test` — addTodo 테스트 (정상 추가, 공백 제거, 빈 입력, 공백만 입력) 통과
 - [ ] **F1-2. 입력창과 목록 화면 연결** (`TodoInput`, `TodoList`, `TodoItem`(글자만), `App`)

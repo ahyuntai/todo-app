@@ -11,7 +11,7 @@
 - [x] **F1-1. Todo 타입과 addTodo 함수** (`src/lib/todos.ts`, `todos.test.ts`) — 커밋 eacbb02
   - 완료 기준: 새 할 일이 맨 앞에 `done: false`로 추가된다 / 앞뒤 공백이 지워진다 / 빈 문자열·공백만 있으면 목록이 그대로다
   - 확인: `npm test` — addTodo 테스트 (정상 추가, 공백 제거, 빈 입력, 공백만 입력) 통과
-- [ ] **F1-2. 입력창과 목록 화면 연결** (`TodoInput`, `TodoList`, `TodoItem`(글자만), `App`)
+- [x] **F1-2. 입력창과 목록 화면 연결** (`TodoInput`, `TodoList`, `TodoItem`(글자만), `App`)
   - 완료 기준: Enter 또는 "추가" 버튼으로 목록 맨 위에 추가되고 입력창이 비워진다 / 목록이 비었으면 "할 일이 없습니다"
   - 확인: `npm run dev`에서 `"  장보기 "` 입력 → 맨 위에 "장보기" / 공백만 입력 후 추가 → 변화 없음 / 처음 화면에 "할 일이 없습니다"
 

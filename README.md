@@ -45,6 +45,12 @@ E2E 테스트를 처음 돌릴 때는 브라우저를 한 번 설치해야 합�
 npx playwright install chromium
 ```
 
+E2E 테스트는 기본으로 내 컴퓨터의 개발 서버(http://localhost:5173)를 테스트합니다. 환경변수 `BASE_URL`에 주소를 주면 그 주소를 테스트하며, 이때는 개발 서버를 켜지 않습니다. 배포한 사이트가 똑같이 동작하는지 볼 때 씁니다.
+
+```bash
+BASE_URL=https://todo-app-eta-tan-65.vercel.app npm run test:e2e
+```
+
 ## 배포 (Vercel)
 
 1. GitHub 저장소에 올립니다.

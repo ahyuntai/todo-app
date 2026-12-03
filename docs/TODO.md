@@ -18,7 +18,7 @@
 
 ## F2. 완료 체크
 
-- [ ] **F2-1. toggleTodo, countActive 함수**
+- [x] **F2-1. toggleTodo, countActive 함수**
   - 완료 기준: 지정한 할 일만 `done`이 바뀌고 다시 부르면 원래대로 / countActive가 완료 안 된 개수를 센다
   - 확인: `npm test` — toggle 두 번 왕복, 다른 항목은 그대로, countActive(0개·섞인 목록) 테스트 통과
 - [ ] **F2-2. 체크박스, 취소선, "남은 할 일 N개"**

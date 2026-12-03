@@ -22,3 +22,13 @@ export function addTodo(todos: Todo[], text: string): Todo[] {
   }
   return [newTodo, ...todos]
 }
+
+// id가 같은 할 일만 done을 반대로 바꾼 "새 목록"을 돌려준다. 나머지는 그대로 둔다.
+export function toggleTodo(todos: Todo[], id: string): Todo[] {
+  return todos.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo))
+}
+
+// 완료 안 된 할 일 개수 ("남은 할 일 N개"에 사용)
+export function countActive(todos: Todo[]): number {
+  return todos.filter((todo) => !todo.done).length
+}

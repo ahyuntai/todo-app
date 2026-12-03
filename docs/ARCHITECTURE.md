@@ -68,11 +68,13 @@ App  ← 상태: todos(할 일 목록), filter(현재 필터)
 
 - 키: `todo-app.todos`, 값: `Todo[]`를 `JSON.stringify`한 문자열.
 - `lib/storage.ts`
-  - `parseTodos(raw: string | null): Todo[]` — 값이 없거나, JSON이 깨졌거나, 배열이 아니면 `[]`. (순수 함수라 테스트하기 쉬움)
+  - `parseTodos(raw: string | null): Todo[]` — 값이 없거나, JSON이 깨졌거나, 배열이 아니면 `[]`. 배열 안에서는 모양이 맞는 항목(`id`·`text`·`createdAt`는 문자열, `done`은 true/false)만 남기고, id가 이미 나온 항목은 뺀다. (순수 함수라 테스트하기 쉬움)
+  - `STORAGE_KEY` — 저장 키 이름. App이 다른 탭의 저장 알림을 구분할 때도 쓴다.
   - `loadTodos(): Todo[]` — `parseTodos(localStorage.getItem(키))`
   - `saveTodos(todos: Todo[]): void` — `localStorage.setItem(키, JSON.stringify(todos))`
 - 불러오기: App에서 `useState(loadTodos)` — 앱을 처음 그릴 때 한 번만 읽는다.
 - 저장하기: App에서 `useEffect(() => saveTodos(todos), [todos])` — 목록이 바뀔 때마다 자동 저장. 추가·체크·삭제 함수마다 저장 코드를 넣지 않아도 된다.
+- 다른 탭과 맞추기: App에서 `useEffect`로 브라우저의 `storage` 이벤트(다른 탭이 저장하면 오는 알림)를 듣고, 키가 `todo-app.todos`이면 `parseTodos(새 값)`으로 목록을 바꾼다. 받은 값을 다시 저장해도 내용이 같아 알림이 또 오지 않으므로 무한 반복되지 않는다.
 - 필터는 저장하지 않는다 (새로고침하면 "전체").
 
 ## 5. 고르지 않은 더 복잡한 선택지

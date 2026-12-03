@@ -25,3 +25,7 @@ dist-ssr
 
 # Claude Code 개인 설정
 .claude/settings.local.json
+
+# Playwright 테스트 결과
+test-results
+playwright-report

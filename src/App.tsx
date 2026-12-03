@@ -3,7 +3,7 @@ import './App.css'
 import FilterBar from './components/FilterBar'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
-import { loadTodos, saveTodos } from './lib/storage'
+import { loadTodos, parseTodos, saveTodos, STORAGE_KEY } from './lib/storage'
 import {
   addTodo,
   countActive,
@@ -25,6 +25,19 @@ function App() {
   useEffect(() => {
     saveTodos(todos)
   }, [todos])
+
+  // 다른 탭에서 목록을 저장하면 브라우저가 "storage" 알림을 보내 준다.
+  // 그 목록을 받아 와서, 탭끼리 서로 덮어쓰지 않게 한다.
+  useEffect(() => {
+    function handleStorage(event: StorageEvent) {
+      if (event.key === STORAGE_KEY) {
+        setTodos(parseTodos(event.newValue))
+      }
+    }
+    window.addEventListener('storage', handleStorage)
+    // 화면이 사라질 때 알림 듣기를 그만둔다
+    return () => window.removeEventListener('storage', handleStorage)
+  }, [])
 
   // 입력창에서 받은 글자로 새 할 일을 추가 (공백 제거·빈 입력 처리는 addTodo가 맡음)
   function handleAdd(text: string) {

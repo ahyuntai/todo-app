@@ -23,8 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 
+# 환경 변수 파일 (비밀번호·API 키가 들어갈 수 있음)
+.env*
+
 # Claude Code 개인 설정
 .claude/settings.local.json
+CLAUDE.local.md
 
 # Playwright 테스트 결과
 test-results

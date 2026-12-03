@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addTodo, countActive, toggleTodo, type Todo } from './todos'
+import { addTodo, countActive, deleteTodo, toggleTodo, type Todo } from './todos'
 
 // 테스트에 쓸 기존 할 일 하나
 const existing: Todo = {
@@ -97,6 +97,31 @@ describe('toggleTodo', () => {
 
     expect(original).toEqual([a, b, c])
     expect(a.done).toBe(false)
+  })
+})
+
+describe('deleteTodo', () => {
+  it('가운데 할 일을 지우고 나머지 순서는 그대로 둔다', () => {
+    const result = deleteTodo(mixed, 'b')
+
+    expect(result).toEqual([a, c])
+  })
+
+  it('없는 id면 목록이 그대로다', () => {
+    const result = deleteTodo(mixed, 'zzz')
+
+    expect(result).toEqual([a, b, c])
+  })
+
+  it('원래 목록을 고치지 않는다', () => {
+    const original = [a, b, c]
+    deleteTodo(original, 'b')
+
+    expect(original).toEqual([a, b, c])
+  })
+
+  it('하나뿐인 할 일을 지우면 빈 목록이다', () => {
+    expect(deleteTodo([a], 'a')).toEqual([])
   })
 })
 

@@ -28,6 +28,11 @@ export function toggleTodo(todos: Todo[], id: string): Todo[] {
   return todos.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo))
 }
 
+// id가 같은 할 일만 뺀 "새 목록"을 돌려준다. 나머지 순서는 그대로 둔다.
+export function deleteTodo(todos: Todo[], id: string): Todo[] {
+  return todos.filter((todo) => todo.id !== id)
+}
+
 // 완료 안 된 할 일 개수 ("남은 할 일 N개"에 사용)
 export function countActive(todos: Todo[]): number {
   return todos.filter((todo) => !todo.done).length

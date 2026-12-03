@@ -24,6 +24,31 @@
   font-size: 16px;
 }
 
+/* 필터 버튼 3개를 한 줄에, 폭을 똑같이 나눠 좁은 화면에서도 넘치지 않게 */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.filter-bar button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+
+/* 선택된 필터 버튼 강조 */
+.filter-bar button[aria-pressed='true'] {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
 .todo-list {
   list-style: none;
   margin: 16px 0 0;

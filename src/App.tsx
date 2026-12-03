@@ -1,12 +1,23 @@
 import { useState } from 'react'
 import './App.css'
+import FilterBar from './components/FilterBar'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
-import { addTodo, countActive, deleteTodo, toggleTodo, type Todo } from './lib/todos'
+import {
+  addTodo,
+  countActive,
+  deleteTodo,
+  filterTodos,
+  toggleTodo,
+  type Filter,
+  type Todo,
+} from './lib/todos'
 
 function App() {
   // 할 일 목록 상태는 App 한 곳에서만 관리한다.
   const [todos, setTodos] = useState<Todo[]>([])
+  // 지금 고른 필터. 처음엔 "전체"
+  const [filter, setFilter] = useState<Filter>('all')
 
   // 입력창에서 받은 글자로 새 할 일을 추가 (공백 제거·빈 입력 처리는 addTodo가 맡음)
   function handleAdd(text: string) {
@@ -23,11 +34,17 @@ function App() {
     setTodos((prev) => deleteTodo(prev, id))
   }
 
+  // 화면을 그릴 때마다 필터에 맞는 할 일만 다시 고른다.
+  // 그래서 "진행 중"에서 체크하면 그 할 일이 바로 목록에서 빠진다.
+  const visibleTodos = filterTodos(todos, filter)
+
   return (
     <main className="app">
       <h1>할 일 목록</h1>
       <TodoInput onAdd={handleAdd} />
-      <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
+      <FilterBar filter={filter} onChange={setFilter} />
+      <TodoList todos={visibleTodos} onToggle={handleToggle} onDelete={handleDelete} />
+      {/* 남은 개수는 필터와 상관없이 전체 목록 기준 */}
       <p className="todo-count">남은 할 일 {countActive(todos)}개</p>
     </main>
   )

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addTodo, countActive, deleteTodo, toggleTodo, type Todo } from './todos'
+import { addTodo, countActive, deleteTodo, filterTodos, toggleTodo, type Todo } from './todos'
 
 // 테스트에 쓸 기존 할 일 하나
 const existing: Todo = {
@@ -138,5 +138,36 @@ describe('countActive', () => {
     const allDone = mixed.map((todo) => ({ ...todo, done: true }))
 
     expect(countActive(allDone)).toBe(0)
+  })
+})
+
+describe('filterTodos', () => {
+  // 순서 확인용으로 완료된 할 일을 하나 더: 진행 a, 완료 b, 진행 c, 완료 d
+  const d: Todo = { id: 'd', text: '빨래하기', done: true, createdAt: '2026-12-01T12:00:00.000Z' }
+  const four = [a, b, c, d]
+
+  it('all이면 전부를 원래 순서대로 돌려준다', () => {
+    expect(filterTodos(four, 'all')).toEqual([a, b, c, d])
+  })
+
+  it('active이면 완료 안 된 할 일만 순서대로 돌려준다', () => {
+    expect(filterTodos(four, 'active')).toEqual([a, c])
+  })
+
+  it('done이면 완료된 할 일만 순서대로 돌려준다', () => {
+    expect(filterTodos(four, 'done')).toEqual([b, d])
+  })
+
+  it('빈 목록이면 어떤 필터든 빈 목록이다', () => {
+    expect(filterTodos([], 'all')).toEqual([])
+    expect(filterTodos([], 'active')).toEqual([])
+    expect(filterTodos([], 'done')).toEqual([])
+  })
+
+  it('원래 목록을 고치지 않는다', () => {
+    const original = [a, b, c, d]
+    filterTodos(original, 'active')
+
+    expect(original).toEqual([a, b, c, d])
   })
 })

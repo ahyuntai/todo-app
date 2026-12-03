@@ -31,15 +31,43 @@
 }
 
 .todo-item {
-  padding: 10px 0;
   border-bottom: 1px solid #ddd;
 }
 
+/* 체크박스 + 글자를 한 줄에. 손가락으로 누르기 쉽게 높이 44px 이상 */
+.todo-item label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.todo-item input[type='checkbox'] {
+  flex-shrink: 0; /* 긴 글자가 있어도 체크박스가 찌그러지지 않게 */
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
 .todo-text {
+  min-width: 0;
   overflow-wrap: anywhere; /* 긴 글자도 줄바꿈 */
 }
 
+/* 완료된 할 일: 취소선 + 흐린 글자 */
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: #999;
+}
+
 .todo-empty {
+  margin-top: 16px;
+  color: #666;
+}
+
+.todo-count {
   margin-top: 16px;
   color: #666;
 }

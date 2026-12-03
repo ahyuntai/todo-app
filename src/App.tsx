@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
-import { addTodo, type Todo } from './lib/todos'
+import { addTodo, countActive, toggleTodo, type Todo } from './lib/todos'
 
 function App() {
   // 할 일 목록 상태는 App 한 곳에서만 관리한다.
@@ -13,11 +13,17 @@ function App() {
     setTodos((prev) => addTodo(prev, text))
   }
 
+  // 체크박스를 누르면 그 할 일의 완료 여부를 반대로
+  function handleToggle(id: string) {
+    setTodos((prev) => toggleTodo(prev, id))
+  }
+
   return (
     <main className="app">
       <h1>할 일 목록</h1>
       <TodoInput onAdd={handleAdd} />
-      <TodoList todos={todos} />
+      <TodoList todos={todos} onToggle={handleToggle} />
+      <p className="todo-count">남은 할 일 {countActive(todos)}개</p>
     </main>
   )
 }

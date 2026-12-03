@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import FilterBar from './components/FilterBar'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import { loadTodos, saveTodos } from './lib/storage'
 import {
   addTodo,
   countActive,
@@ -15,9 +16,15 @@ import {
 
 function App() {
   // 할 일 목록 상태는 App 한 곳에서만 관리한다.
-  const [todos, setTodos] = useState<Todo[]>([])
-  // 지금 고른 필터. 처음엔 "전체"
+  // 처음 그릴 때 한 번만 브라우저에 저장된 목록을 읽어 온다.
+  const [todos, setTodos] = useState<Todo[]>(loadTodos)
+  // 지금 고른 필터. 처음엔 "전체" (저장하지 않아서 새로고침하면 다시 "전체")
   const [filter, setFilter] = useState<Filter>('all')
+
+  // 목록이 바뀔 때마다(추가·체크·삭제) 자동으로 저장한다.
+  useEffect(() => {
+    saveTodos(todos)
+  }, [todos])
 
   // 입력창에서 받은 글자로 새 할 일을 추가 (공백 제거·빈 입력 처리는 addTodo가 맡음)
   function handleAdd(text: string) {

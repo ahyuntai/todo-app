@@ -1,3 +1,4 @@
+/* PC에서는 가운데 최대 600px, 휴대폰에서는 화면 폭에 꽉 차게 */
 .app {
   max-width: 600px;
   margin: 0 auto;
@@ -16,12 +17,22 @@
   min-height: 44px;
   padding: 0 12px;
   font-size: 16px; /* 16px보다 작으면 휴대폰에서 자동 확대됨 */
+  border: 1px solid #ccc;
+  border-radius: 6px;
 }
 
+/* 추가 버튼: 필터 버튼과 같은 모양 */
 .todo-input button {
+  flex-shrink: 0; /* 좁은 화면에서는 입력창만 줄고 버튼은 그대로 */
+  white-space: nowrap; /* "추가" 글자가 두 줄로 꺾이지 않게 */
   min-height: 44px;
   padding: 0 16px;
   font-size: 16px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
 }
 
 /* 필터 버튼 3개를 한 줄에, 폭을 똑같이 나눠 좁은 화면에서도 넘치지 않게 */

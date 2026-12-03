@@ -74,7 +74,8 @@ App  ← 상태: todos(할 일 목록), filter(현재 필터)
   - `saveTodos(todos: Todo[]): void` — `localStorage.setItem(키, JSON.stringify(todos))`
 - 불러오기: App에서 `useState(loadTodos)` — 앱을 처음 그릴 때 한 번만 읽는다.
 - 저장하기: App에서 `useEffect(() => saveTodos(todos), [todos])` — 목록이 바뀔 때마다 자동 저장. 추가·체크·삭제 함수마다 저장 코드를 넣지 않아도 된다.
-- 다른 탭과 맞추기: App에서 `useEffect`로 브라우저의 `storage` 이벤트(다른 탭이 저장하면 오는 알림)를 듣고, 키가 `todo-app.todos`이면 `parseTodos(새 값)`으로 목록을 바꾼다. 받은 값을 다시 저장해도 내용이 같아 알림이 또 오지 않으므로 무한 반복되지 않는다.
+- 다른 탭과 맞추기: App에서 `useEffect`로 브라우저의 `storage` 이벤트(다른 탭이 저장하면 오는 알림)를 듣고, 키가 `todo-app.todos`이거나 `null`(다른 탭이 저장소를 통째로 지움)이면 `loadTodos()`로 목록을 다시 읽는다. 받은 값을 다시 저장해도 내용이 같아 알림이 또 오지 않으므로 무한 반복되지 않는다.
+- 알림을 놓친 탭: 휴대폰에서 뒤로 가기로 복원된 페이지(`pageshow`의 `persisted`)나 숨겨졌다 다시 보이는 탭(`visibilitychange`)은 그동안 알림을 못 받았을 수 있으므로 `loadTodos()`로 다시 읽는다.
 - 필터는 저장하지 않는다 (새로고침하면 "전체").
 
 ## 5. 고르지 않은 더 복잡한 선택지

@@ -86,3 +86,70 @@ test('한 탭에서 바꾼 내용이 다른 탭에 바로 반영되고, 서로 �
   await tabC.goto('/')
   await expect(tabC.locator('.todo-text')).toHaveText(['탭A 할 일', '탭B 할 일'])
 })
+
+// 다른 탭에서 저장소를 통째로 지우면(localStorage.clear) 이 탭도 빈 목록이 된다 (FIX-B2)
+test('다른 탭에서 저장소를 비우면 이 탭도 비워지고, 지운 목록이 되살아나지 않는다', async ({ context }) => {
+  const tabA = await context.newPage()
+  const tabB = await context.newPage()
+  await tabA.goto('/')
+  await tabB.goto('/')
+
+  const input = tabA.getByRole('textbox', { name: '할 일 입력' })
+  await input.fill('지울 할 일')
+  await input.press('Enter')
+  await expect(tabB.locator('.todo-text')).toHaveText(['지울 할 일'])
+
+  // B에서 저장소 전체를 지운다 → A도 빈 목록
+  await tabB.evaluate(() => localStorage.clear())
+  await expect(tabA.getByText('할 일이 없습니다')).toBeVisible()
+
+  // A에서 새로 추가해도 지운 할 일이 다시 저장되지 않는다
+  await input.fill('새 할 일')
+  await input.press('Enter')
+  await expect(tabA.locator('.todo-text')).toHaveText(['새 할 일'])
+  await expect(tabB.locator('.todo-text')).toHaveText(['새 할 일'])
+})
+
+// 휴대폰에서 뒤로 가기로 돌아오거나 숨겨졌던 탭이 다시 보이면, 그동안 놓친 변경을 다시 읽어 온다 (FIX-B2)
+for (const [name, wakeUp] of [
+  ['숨겨졌던 탭이 다시 보일 때', () => document.dispatchEvent(new Event('visibilitychange'))],
+  [
+    '뒤로 가기로 페이지가 복원될 때',
+    () => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })),
+  ],
+] as const) {
+  test(`${name} 놓친 변경을 다시 읽어 와 덮어쓰지 않는다`, async ({ context }) => {
+    const tabA = await context.newPage()
+    const tabB = await context.newPage()
+    // A가 잠들어 있어서 storage 알림을 못 받는 상황을 흉내 낸다:
+    // 앱이 storage 알림을 듣는 함수를 감싸서, window.asleep이 true면 알림을 버린다.
+    await tabA.addInitScript(() => {
+      const w = window as Window & { asleep?: boolean }
+      const original = window.addEventListener.bind(window)
+      window.addEventListener = ((type: string, listener: EventListener, options?: unknown) => {
+        const wrapped: EventListener =
+          type === 'storage' ? (event) => !w.asleep && listener(event) : listener
+        return original(type, wrapped, options as AddEventListenerOptions)
+      }) as typeof window.addEventListener
+    })
+    await tabA.goto('/')
+    await tabB.goto('/')
+    await tabA.evaluate(() => ((window as Window & { asleep?: boolean }).asleep = true))
+
+    const inputB = tabB.getByRole('textbox', { name: '할 일 입력' })
+    await inputB.fill('B에서 추가')
+    await inputB.press('Enter')
+    await expect(tabA.getByText('할 일이 없습니다')).toBeVisible()
+
+    // A가 다시 깨어나면 B의 할 일이 보인다
+    await tabA.evaluate(() => ((window as Window & { asleep?: boolean }).asleep = false))
+    await tabA.evaluate(wakeUp)
+    await expect(tabA.locator('.todo-text')).toHaveText(['B에서 추가'])
+
+    // A에서 추가해도 B의 할 일이 남는다
+    const inputA = tabA.getByRole('textbox', { name: '할 일 입력' })
+    await inputA.fill('A에서 추가')
+    await inputA.press('Enter')
+    await expect(tabB.locator('.todo-text')).toHaveText(['A에서 추가', 'B에서 추가'])
+  })
+}

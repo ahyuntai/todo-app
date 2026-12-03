@@ -3,7 +3,7 @@ import './App.css'
 import FilterBar from './components/FilterBar'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
-import { loadTodos, parseTodos, saveTodos, STORAGE_KEY } from './lib/storage'
+import { loadTodos, saveTodos, STORAGE_KEY } from './lib/storage'
 import {
   addTodo,
   countActive,
@@ -26,17 +26,36 @@ function App() {
     saveTodos(todos)
   }, [todos])
 
-  // 다른 탭에서 목록을 저장하면 브라우저가 "storage" 알림을 보내 준다.
-  // 그 목록을 받아 와서, 탭끼리 서로 덮어쓰지 않게 한다.
+  // 다른 탭에서 바꾼 목록을 받아 와서, 탭끼리 서로 덮어쓰지 않게 한다.
   useEffect(() => {
+    // 다른 탭이 저장하면 브라우저가 "storage" 알림을 보내 준다.
+    // 키가 null이면 다른 탭이 저장소를 통째로 지운 것(localStorage.clear)이라 다시 읽는다.
     function handleStorage(event: StorageEvent) {
-      if (event.key === STORAGE_KEY) {
-        setTodos(parseTodos(event.newValue))
+      if (event.key === STORAGE_KEY || event.key === null) {
+        setTodos(loadTodos())
+      }
+    }
+    // 휴대폰에서 뒤로 가기로 돌아온 페이지(persisted)나 숨겨졌다 다시 보이는 탭은
+    // 그동안 알림을 놓쳤을 수 있으니 저장된 목록을 다시 읽어 온다.
+    function handlePageShow(event: PageTransitionEvent) {
+      if (event.persisted) {
+        setTodos(loadTodos())
+      }
+    }
+    function handleVisibilityChange() {
+      if (document.visibilityState === 'visible') {
+        setTodos(loadTodos())
       }
     }
     window.addEventListener('storage', handleStorage)
+    window.addEventListener('pageshow', handlePageShow)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     // 화면이 사라질 때 알림 듣기를 그만둔다
-    return () => window.removeEventListener('storage', handleStorage)
+    return () => {
+      window.removeEventListener('storage', handleStorage)
+      window.removeEventListener('pageshow', handlePageShow)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+    }
   }, [])
 
   // 입력창에서 받은 글자로 새 할 일을 추가 (공백 제거·빈 입력 처리는 addTodo가 맡음)
